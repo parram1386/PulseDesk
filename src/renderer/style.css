@@ -1,0 +1,262 @@
+@font-face {
+  font-family: "Inter";
+  src: url("../../assets/fonts/Inter/Inter-VariableFont_opsz,wght.ttf")
+    format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  font-family: "Inter", sans-serif;
+  color: var(--text);
+  overflow: hidden;
+}
+
+#listForm {
+  padding: 1.5em;
+}
+.main-container {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) 1fr;
+  grid-template-areas:
+    "header header"
+    "sidebar main";
+  grid-template-rows: 60px 1fr;
+  gap: 20px;
+  min-height: 100vh;
+  height: 100vh;
+  grid-template-rows: 60px minmax(0, 1fr);
+  overflow: hidden;
+}
+.main-container > header {
+  grid-area: header;
+}
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header svg {
+  color: var(--primary);
+}
+
+.page-header h3 {
+  color: var(--text);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 8px;
+  background-color: var(--surface);
+  border-right: 1px solid var(--border);
+  color: var(--text);
+  grid-area: sidebar;
+  border-top-right-radius: 10px;
+  border-top-left-radius: 10px;
+  padding: 12px;
+}
+.sidebar button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 10px;
+  align-self: stretch;
+  margin: 0;
+}
+
+.sidebar button:hover {
+  background-color: var(--secondary);
+  color: var(--text);
+}
+
+.sidebar button.active {
+  background-color: var(--secondary);
+  color: var(--primary);
+}
+
+.main-content {
+  grid-area: main;
+  overflow-y: auto;
+  min-height: 0;
+  min-width: 0;
+}
+.add-form {
+  background-color: var(--surface);
+  padding: 15px;
+  border-radius: 10px;
+  border-color: solid var(--border);
+}
+
+input {
+  border-radius: 5px;
+  border: none;
+  padding: 5px;
+  gap: 10px;
+}
+#listForm label {
+  display: block;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+#listForm input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  margin-bottom: 16px;
+  background-color: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+#addWebsite {
+  display: flex;
+  gap: 5px;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 10px;
+  padding: 8px;
+  align-items: center;
+}
+#addWebsite svg {
+  width: 20px;
+  height: 20px;
+}
+#addWebsite:hover {
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+#sideBtn {
+  align-self: flex-end;
+  width: fit-content;
+}
+
+/* collapsed menu */
+
+#close-btn {
+  transition: transform 0.3s ease;
+}
+
+.rotate {
+  transform: rotate(180deg);
+}
+
+.main-container {
+  transition: grid-template-columns 0.3s ease;
+}
+
+.main-container.collapsed {
+  grid-template-columns: 80px 1fr;
+}
+.collapsed .sidebar button span {
+  display: none;
+}
+
+.collapsed .sidebar button {
+  justify-content: center;
+}
+
+#theme-button {
+  display: flex;
+  margin-top: auto;
+  align-self: center;
+  width: fit-content;
+}
+#website-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.website-card {
+  background-color: var(--surface);
+  padding: 10px;
+  border-radius: 8px;
+  border-color: var(--border);
+}
+#cards-div {
+  padding-left: 1.5em;
+}
+
+.website-name {
+  grid-area: name;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.website-url {
+  grid-area: url;
+  font-size: 13px;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.website-status {
+  grid-area: status;
+  color: var(--checking);
+  justify-self: end;
+}
+
+.response-time {
+  grid-area: response;
+  color: var(--text-muted);
+  justify-self: end;
+}
+
+.delete-btn {
+  grid-area: delete;
+  background-color: var(--secondary);
+  color: var(--offline);
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  justify-self: end;
+}
+
+.delete-btn:hover {
+  background-color: var(--offline);
+  color: white;
+}
+.website-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.website-info,
+.website-details {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.website-info {
+  flex: 1;
+  min-width: 0;
+}
