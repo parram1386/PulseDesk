@@ -67,6 +67,8 @@ function renderWebsites() {
 listForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
+  // Url Validation
+
   const newWebsite = {
     id: crypto.randomUUID(),
     name: websiteName.value.trim(),
@@ -80,6 +82,34 @@ listForm.addEventListener("submit", (event) => {
   }
 
   errText.textContent = "";
+  try {
+    const url = new URL(websiteUrl.value.trim());
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      errText.textContent = "Invalid protocol!";
+      websiteUrl.style.borderColor = "var(--offline)";
+      return;
+    } else {
+      websiteUrl.style.borderColor = "var(--border)";
+    }
+    url.hash = "";
+    newWebsite.url = url.href;
+    const isDuplicate = websites.some(
+      (record) => record.url === newWebsite.url,
+    );
+
+    if (isDuplicate) {
+      errText.textContent = "Duplicates are not allowed!";
+      websiteUrl.style.borderColor = "var(--offline)";
+
+      return;
+    } else {
+      websiteUrl.style.borderColor = "var(--border)";
+    }
+    console.log(url);
+  } catch (error) {
+    errText.textContent = "Invalid URL!";
+    return;
+  }
 
   websites.push(newWebsite);
 

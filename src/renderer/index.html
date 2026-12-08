@@ -183,7 +183,10 @@
               <label for="websiteName">Website Name:</label>
               <input type="text" id="websiteName" required />
               <label for="websiteUrl">Website Url:</label>
-              <input type="url" id="websiteUrl" required />
+              <div>
+                <input type="url" id="websiteUrl" required />
+                <p id="error" role="alert"></p>
+              </div>
               <button id="addWebsite" type="submit">
                 <p>Add website</p>
                 <svg
@@ -202,7 +205,6 @@
                   <path d="M12 5v14" />
                 </svg>
               </button>
-              <p id="error" role="alert"></p>
             </div>
           </div>
         </form>
