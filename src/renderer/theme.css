@@ -1,37 +1,37 @@
-/* PulseDesk — Midnight Pulse */
+/* PulseDesk */
 /* Dark is the default theme. */
 :root,
 :root[data-theme="dark"] {
-    color-scheme: dark;
-    --background: #0D1117;
-    --surface: #161B22;
-    --secondary: #21262D;
-    --primary: #818CF8;
-    --primary-hover: #A5B4FC;
-    --primary-text: #0D1117;
-    --text: #E6EDF3;
-    --text-muted: #8B949E;
-    --border: #30363D;
-    --online: #22C55E;
-    --offline: #EF4444;
-    --checking: #EAB308;
-    --shadow: rgba(0, 0, 0, 0.25);
+  color-scheme: dark;
+  --background: #0d1117;
+  --surface: #161b22;
+  --secondary: #21262d;
+  --primary: #818cf8;
+  --primary-hover: #a5b4fc;
+  --primary-text: #0d1117;
+  --text: #e6edf3;
+  --text-muted: #8b949e;
+  --border: #30363d;
+  --online: #22c55e;
+  --offline: #ef4444;
+  --checking: #eab308;
+  --shadow: rgba(0, 0, 0, 0.25);
 }
 
 /* Light theme */
 :root[data-theme="light"] {
-    color-scheme: light;
-    --background: #F3F5F9;
-    --surface: #FFFFFF;
-    --secondary: #E8ECF3;
-    --primary: #4F46E5;
-    --primary-hover: #4338CA;
-    --primary-text: #FFFFFF;
-    --text: #1F2937;
-    --text-muted: #64748B;
-    --border: #D8DEE8;
-    --online: #15803D;
-    --offline: #B91C1C;
-    --checking: #854D0E;
-    --shadow: rgba(15, 23, 42, 0.08);
+  color-scheme: light;
+  --background: #f3f5f9;
+  --surface: #ffffff;
+  --secondary: #e8ecf3;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-text: #ffffff;
+  --text: #1f2937;
+  --text-muted: #64748b;
+  --border: #d8dee8;
+  --online: #15803d;
+  --offline: #b91c1c;
+  --checking: #854d0e;
+  --shadow: rgba(15, 23, 42, 0.08);
 }

@@ -16,6 +16,7 @@ function createWebsiteCard(website) {
   const status = document.createElement("span");
   const responseTime = document.createElement("span");
   const deleteBtn = document.createElement("button");
+  const checkingBtn = document.createElement("button");
   const websiteInfo = document.createElement("div");
   const websiteDetails = document.createElement("div");
 
@@ -29,15 +30,41 @@ function createWebsiteCard(website) {
   status.className = "website-status";
   responseTime.className = "response-time";
   deleteBtn.className = "delete-btn";
+  checkingBtn.className = "checking-btn";
 
   // Content
+
   name.textContent = website.name;
   url.textContent = website.url;
-  status.textContent = "Checking";
   responseTime.textContent = "—";
+  status.textContent = "Checking";
   deleteBtn.textContent = "Delete";
   deleteBtn.type = "button";
+  checkingBtn.textContent = "Check now";
+  checkingBtn.type = "button";
+  checkingBtn.disabled = website.checking;
+  checkingBtn.textContent = website.checking ? "Checking..." : "Check now";
+  checkingBtn.style.cursor = website.checking ? "not-allowed" : "pointer";
 
+  if (website.checking === true) {
+    status.textContent = "checking";
+    status.style.color = "var(--checking)";
+  } else if (website.online === true) {
+    status.textContent = "online";
+    status.style.color = "var(--online)";
+  } else if (website.online === false) {
+    status.textContent = "offline";
+    status.style.color = "var(--offline)";
+  } else {
+    status.textContent = "Not checked";
+    status.style.color = "var(--text-muted)";
+  }
+
+  if (website.responseTime === null) {
+    responseTime.textContent = "-";
+  } else {
+    responseTime.textContent = `${website.responseTime}ms`;
+  }
   // Delete Website
   deleteBtn.addEventListener("click", () => {
     websites = websites.filter((item) => item.id !== website.id);
@@ -45,11 +72,36 @@ function createWebsiteCard(website) {
     renderWebsites();
   });
 
+  // checking Website
+
+  // Checking Website
+  checkingBtn.addEventListener("click", async () => {
+    if (website.checking) return;
+
+    try {
+      website.checking = true;
+      renderWebsites();
+
+      const result = await window.pulseDesk.checkWebsite(website.url);
+
+      website.online = result.online;
+      website.responseTime = result.responseTime;
+      website.status = result.status;
+
+      console.log(result);
+    } catch (error) {
+      console.error("Website check failed:", error);
+    } finally {
+      website.checking = false;
+      renderWebsites();
+    }
+  });
+
   // Append Elements
   websiteInfo.append(name, url);
   websiteDetails.append(status, responseTime);
 
-  li.append(websiteInfo, websiteDetails, deleteBtn);
+  li.append(websiteInfo, websiteDetails, deleteBtn, checkingBtn);
   return li;
 }
 
@@ -73,6 +125,10 @@ listForm.addEventListener("submit", (event) => {
     id: crypto.randomUUID(),
     name: websiteName.value.trim(),
     url: websiteUrl.value.trim(),
+    online: null,
+    responseTime: null,
+    checking: false,
+    status: null,
   };
 
   // Validation
