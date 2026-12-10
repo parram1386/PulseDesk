@@ -1,5 +1,13 @@
+const {
+  initDatabase,
+  addWebsite,
+  getWebsites,
+  deleteWebsite,
+} = require("./database/db");
+
 const { app, BrowserWindow, ipcMain } = require("electron");
 const path = require("path");
+let db;
 
 function createWindow() {
   const win = new BrowserWindow({
@@ -51,6 +59,42 @@ ipcMain.handle("website:check", async (event, url) => {
     return status;
   }
 });
+ipcMain.handle("website:add", (event, website) => {
+  try {
+    const result = addWebsite(db, website);
+    return {
+      success: result.changes === 1,
+    };
+  } catch (error) {
+    console.error(error);
+
+    return {
+      success: false,
+      message: "Failed to add website!",
+    };
+  }
+});
+ipcMain.handle("website:getAll", (event) => {
+  const result = getWebsites(db);
+  return result;
+});
+
+// delete from database
+ipcMain.handle("website:delete", (event, id) => {
+  try {
+    if (typeof id !== "string" || !id.trim()) {
+      throw new Error("Id must be a non-empty string");
+    }
+    const result = deleteWebsite(db, id);
+    return { success: result.changes === 1 };
+  } catch (error) {
+    console.error(error);
+    return { success: false, message: "Failed to delete website!" };
+  }
+});
+
 app.whenReady().then(() => {
+  db = initDatabase();
+  console.log(db);
   createWindow();
 });

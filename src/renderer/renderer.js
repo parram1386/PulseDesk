@@ -66,7 +66,19 @@ function createWebsiteCard(website) {
     responseTime.textContent = `${website.responseTime}ms`;
   }
   // Delete Website
-  deleteBtn.addEventListener("click", () => {
+  deleteBtn.addEventListener("click", async () => {
+    try {
+      const result = await window.pulseDesk.deleteWebsite(website.id);
+      if (result.success) {
+        websites = websites.filter((item) => item.id !== website.id);
+        renderWebsites();
+      } else {
+        errText.textContent = result.message || "Failed to delete website!";
+      }
+    } catch (error) {
+      console.error(error);
+      errText.textContent = "Failed to delete website!";
+    }
     websites = websites.filter((item) => item.id !== website.id);
 
     renderWebsites();
@@ -87,8 +99,6 @@ function createWebsiteCard(website) {
       website.online = result.online;
       website.responseTime = result.responseTime;
       website.status = result.status;
-
-      console.log(result);
     } catch (error) {
       console.error("Website check failed:", error);
     } finally {
@@ -116,7 +126,7 @@ function renderWebsites() {
 }
 
 // Add Website
-listForm.addEventListener("submit", (event) => {
+listForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   // Url Validation
@@ -161,17 +171,45 @@ listForm.addEventListener("submit", (event) => {
     } else {
       websiteUrl.style.borderColor = "var(--border)";
     }
-    console.log(url);
   } catch (error) {
     errText.textContent = "Invalid URL!";
     return;
   }
 
-  websites.push(newWebsite);
+  try {
+    const result = await window.pulseDesk.addWebsite(newWebsite);
+    if (!result.success) {
+      errText.textContent = result.message || "Failed to add website!";
+      return;
+    }
+    websites.push(newWebsite);
 
-  listForm.reset();
-  renderWebsites();
+    listForm.reset();
+    renderWebsites();
+  } catch (error) {
+    errText.textContent = "Failed to save website!";
+    console.error(error);
+  }
 });
 
+async function loadWebsites() {
+  try {
+    const result = await window.pulseDesk.getWebsites();
+
+    websites = result.map((website) => {
+      return {
+        ...website,
+        checking: false,
+        online: website.online === null ? null : website.online === 1,
+      };
+    });
+
+    renderWebsites();
+  } catch (error) {
+    errText.textContent = "Failed to load websites!";
+    console.error(error);
+  }
+}
+
 // Initial Render
-renderWebsites();
+loadWebsites();
