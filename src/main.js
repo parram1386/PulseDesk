@@ -96,6 +96,5 @@ ipcMain.handle("website:delete", (event, id) => {
 
 app.whenReady().then(() => {
   db = initDatabase();
-  console.log(db);
   createWindow();
 });

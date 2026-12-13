@@ -1,18 +1,32 @@
 {
   "name": "pulsedesk",
   "version": "1.0.0",
-  "description": "node_modules",
+  "description": "A lightweight desktop application for monitoring website availability and response time.",
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
-    "dev": "electronmon ."
+    "dev": "electronmon .",
+    "postinstall": "electron-builder install-app-deps",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --linux"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "monitoring",
+    "website-monitor",
+    "uptime",
+    "response-time",
+    "electron",
+    "sqlite",
+    "desktop"
+  ],
+  "author": {
+    "name": "Parham"
+  },
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "electron": "^45.0.0",
+    "electron-builder": "^26.18.0",
     "electronmon": "^2.0.4"
   },
   "dependencies": {
@@ -20,5 +34,24 @@
   },
   "allowScripts": {
     "better-sqlite3@13.0.3": true
+  },
+  "build": {
+    "appId": "com.parham.pulsedesk",
+    "productName": "PulseDesk",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "assets/icons/icon.png",
+      "category": "Utility"
+    }
   }
 }

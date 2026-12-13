@@ -253,5 +253,5 @@ async function loadWebsites() {
 }
 
 // Initial Render
-setInterval(checkAllWebsites, 10000);
+setInterval(checkAllWebsites, 60000);
 loadWebsites();

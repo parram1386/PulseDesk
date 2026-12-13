@@ -18,7 +18,6 @@ function initDatabase() {
     primary key(id)
       )`;
   db.exec(createWebsitesTable);
-  console.table(db.pragma("table_info(websites)"));
 
   return db;
 }
