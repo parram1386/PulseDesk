@@ -44,10 +44,23 @@ function deleteWebsite(db, id) {
   `);
   return stmt.run(id);
 }
+function updateWebsite(db, status, id) {
+  const stmt = db.prepare(`
+    UPDATE websites SET status = ? , online= ?, responseTime = ? where id = ?
+    
+    `);
+  return stmt.run(
+    status.status,
+    Number(status.online),
+    status.responseTime,
+    id,
+  );
+}
 
 module.exports = {
   initDatabase,
   addWebsite,
   getWebsites,
   deleteWebsite,
+  updateWebsite,
 };

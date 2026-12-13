@@ -7,6 +7,7 @@ const errText = document.getElementById("error");
 
 // Website Data
 let websites = [];
+let isMonitoring = false;
 
 // Create Website Card
 function createWebsiteCard(website) {
@@ -49,12 +50,15 @@ function createWebsiteCard(website) {
   if (website.checking === true) {
     status.textContent = "checking";
     status.style.color = "var(--checking)";
+    status.classList.add("checking");
   } else if (website.online === true) {
     status.textContent = "online";
+    status.classList.add("online");
     status.style.color = "var(--online)";
   } else if (website.online === false) {
     status.textContent = "offline";
     status.style.color = "var(--offline)";
+    status.classList.add("offline");
   } else {
     status.textContent = "Not checked";
     status.style.color = "var(--text-muted)";
@@ -94,7 +98,10 @@ function createWebsiteCard(website) {
       website.checking = true;
       renderWebsites();
 
-      const result = await window.pulseDesk.checkWebsite(website.url);
+      const result = await window.pulseDesk.checkWebsite(
+        website.url,
+        website.id,
+      );
 
       website.online = result.online;
       website.responseTime = result.responseTime;
@@ -115,6 +122,40 @@ function createWebsiteCard(website) {
   return li;
 }
 
+async function checkAllWebsites() {
+  if (isMonitoring) {
+    return;
+  }
+  isMonitoring = true;
+  try {
+    for (const website of websites) {
+      if (website.checking === true) {
+        continue;
+      }
+
+      website.checking = true;
+      renderWebsites();
+
+      try {
+        const result = await window.pulseDesk.checkWebsite(
+          website.url,
+          website.id,
+        );
+
+        website.online = result.online;
+        website.status = result.status;
+        website.responseTime = result.responseTime;
+      } catch (error) {
+        console.error(error);
+      } finally {
+        website.checking = false;
+        renderWebsites();
+      }
+    }
+  } finally {
+    isMonitoring = false;
+  }
+}
 // Render Websites
 function renderWebsites() {
   websiteList.replaceChildren();
@@ -212,4 +253,5 @@ async function loadWebsites() {
 }
 
 // Initial Render
+setInterval(checkAllWebsites, 10000);
 loadWebsites();
